@@ -3,12 +3,14 @@ package pe.acmebank;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 import java.nio.file.Paths;
 import java.time.Duration;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AcmeBankLoginTest {
@@ -33,5 +35,16 @@ class AcmeBankLoginTest {
     @DisplayName("A) Configuración del WebDriver y navegación a login_acmebank.html")
     void testConfiguracionWebDriver() {
         assertTrue(driver.getCurrentUrl().contains("login_acmebank.html"));
+    }
+
+    @Test
+    @DisplayName("Escenario 1: Login exitoso")
+    void testEscenario1LoginExitoso() {
+        driver.findElement(By.id("username")).sendKeys("admin");
+        driver.findElement(By.id("password")).sendKeys("12345");
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+        assertEquals("Bienvenido, admin", mensaje);
     }
 }
