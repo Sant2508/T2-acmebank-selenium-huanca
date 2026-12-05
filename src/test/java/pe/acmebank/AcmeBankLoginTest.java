@@ -3,9 +3,11 @@ package pe.acmebank;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+
 
 import java.nio.file.Paths;
 import java.time.Duration;
@@ -64,5 +66,11 @@ class AcmeBankLoginTest {
 
         String mensaje = driver.findElement(By.id("mensaje")).getText();
         assertEquals("Todos los campos son obligatorios", mensaje);
+    }
+    @AfterEach
+    void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }
